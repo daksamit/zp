@@ -1,28 +1,29 @@
 <!DOCTYPE html>
-<!-- START LIVE CODINGU 0103 - semantyczny fanpage „Bity z Podwórka" z 0102.
-     Struktura HTML5 i dostępność są już gotowe, ale strona nie ma jeszcze arkusza stylów CSS.
-     Razem z prowadzącym utworzysz plik style.css, podepniesz go w sekcji <head> poniżej
-     i krok po kroku nadasz stronie kolory, typografię, układ Flexbox i wersję mobilną (RWD). -->
+<!-- START 0104 - ostylowany fanpage „Bity z Podwórka" z 0103.
+     Masz już gotowy HTML5, zmienne CSS, Flexbox i RWD.
+     Dziś przerobisz galerię na CSS Grid, dodasz animacje i nawigację sticky,
+     opublikujesz stronę w internecie oraz dopiszesz pierwszy skrypt w JavaScript. -->
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bity z Podwórka - fanpage</title>
 
-  <!-- ETAP 5: tutaj wkleisz link do czcionki z Google Fonts (np. Roboto) -->
+  <!-- ETAP 5: czcionka Roboto z Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <!-- ETAP 1: tutaj podepnij zewnętrzny arkusz stylów:
-       <link rel="stylesheet" href="style.css"> -->
+  <!-- ETAP 1: zewnętrzny arkusz stylów CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- header = nagłówek strony: nazwa zespołu i hasło -->
   <header>
     <h1>Bity z Podwórka</h1>
-    <p class="subtitle">Fanpage zespołu - prowadzony przez fanów, z miłości do bitów.</p>
+    <p class="podtytul">Fanpage zespołu - prowadzony przez fanów, z miłości do bitów.</p>
   </header>
 
-  <!-- nav = blok nawigacji: w etapie 6 ułożymy tę listę poziomo we Flexboxie -->
   <nav>
     <ul>
       <li><a href="#o-zespole">O zespole</a></li>
@@ -33,7 +34,6 @@
     </ul>
   </nav>
 
-  <!-- main = główna treść strony (dokładnie jeden na stronę) -->
   <main>
 
     <section id="o-zespole">
@@ -104,9 +104,7 @@
     <section id="galeria">
       <h2>Galeria</h2>
 
-      <!-- .gallery posłuży jako kontener Flexboxa (display: flex),
-           dzięki któremu trzy karty <figure> staną obok siebie -->
-      <div class="gallery">
+      <div class="galeria-siatka">
         <figure>
           <img
             src="https://placehold.co/600x400/1d2941/f8b913?text=Koncert+w+Tarnowie"
@@ -221,7 +219,7 @@
         <label for="utwor">Twój ulubiony utwór - i dlaczego?</label>
         <textarea id="utwor" name="utwor" rows="3"></textarea>
 
-        <div class="consent-row">
+        <div class="wiersz-zgody">
           <input type="checkbox" id="zgoda" name="zgoda" required>
           <label for="zgoda">Zgadzam się dostawać newsletter *</label>
         </div>
@@ -269,5 +267,6 @@
     </p>
   </footer>
 
+  <!-- 0104: Tutaj, tuż przed zamknięciem </body>, dopiszesz swój pierwszy skrypt <script>...</script> -->
 </body>
 </html>

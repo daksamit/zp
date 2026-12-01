@@ -1,0 +1,345 @@
+/* ==========================================================================
+   START 0104 - ostylowany arkusz z 0103 („Bity z Podwórka")
+   Gotowa baza: box-sizing, zmienne CSS, typografia Roboto, Flexbox i RWD.
+   Dziś dopiszesz tu: CSS Grid dla .galeria-siatka, animacje (transition,
+   transform, @keyframes), position: sticky na nav oraz wariant motywu .dark.
+   ========================================================================== */
+
+/* ETAP 3: Uniwersalny reset box-sizing - padding i border wliczają się do width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ETAP 4: Zmienne CSS z paletą kolorów (wysoki kontrast WCAG AA) */
+:root {
+  --kolor-tla: #0f172a;
+  --kolor-karty: #1e293b;
+  --kolor-tekstu: #f8fafc;
+  --kolor-opisow: #cbd5e1;
+  --kolor-akcentu: #f8b913;
+  --kolor-niebieski: #0d6efd;
+  --kolor-ramki: #334155;
+}
+
+/* ETAP 3 i 7: Elastyczne obrazy i multimedia (bez dziury pod obrazkiem) */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+video,
+iframe,
+audio {
+  max-width: 100%;
+}
+
+/* ETAP 1, 4 i 5: Główny kontener strony i typografia bazowa */
+body {
+  background-color: var(--kolor-tla);
+  color: var(--kolor-tekstu);
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 64rem; /* 1024px */
+  margin: 0 auto;   /* wyśrodkowanie w poziomie */
+  padding: 2rem 1.25rem;
+}
+
+/* ETAP 2 i 5: Hierarchia nagłówków i selektory */
+h1,
+h2,
+h3 {
+  color: var(--kolor-akcentu);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--kolor-ramki);
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Selektor klasy - podtytuł w nagłówku */
+.podtytul {
+  color: var(--kolor-opisow);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* Linki w treści i stopce */
+a {
+  color: var(--kolor-akcentu);
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* ETAP 6: Nagłówek i pozioma nawigacja we Flexboxie */
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+nav {
+  margin-bottom: 2rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Selektor potomka: tylko linki wewnątrz nav */
+nav a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--kolor-karty);
+  color: var(--kolor-tekstu);
+  border: 1px solid var(--kolor-ramki);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  background-color: var(--kolor-akcentu);
+  color: var(--kolor-tla);
+  border-color: var(--kolor-akcentu);
+}
+
+/* ETAP 3: Box model - sekcje i aside jako karty */
+section,
+aside {
+  background-color: var(--kolor-karty);
+  padding: 1.5rem;
+  border: 1px solid var(--kolor-ramki);
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Selektor identyfikatora (#id) - wyróżnienie sekcji zapisu */
+#zapis {
+  border-left: 4px solid var(--kolor-akcentu);
+}
+
+/* Artykuły w sekcji aktualności */
+article {
+  padding: 1rem;
+  background-color: var(--kolor-tla);
+  border: 1px solid var(--kolor-ramki);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+article:last-child {
+  margin-bottom: 0;
+}
+
+article h3 {
+  margin-top: 0;
+}
+
+/* Lista definicyjna i cytat */
+dt {
+  font-weight: 700;
+  color: var(--kolor-akcentu);
+  margin-top: 0.5rem;
+}
+
+dd {
+  margin-left: 1rem;
+  color: var(--kolor-opisow);
+}
+
+blockquote {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  background-color: rgba(13, 110, 253, 0.14);
+  border-left: 4px solid var(--kolor-niebieski);
+  border-radius: 0.375rem;
+}
+
+/* ETAP 6: Galeria kart obok siebie we Flexboxie */
+.galeria-siatka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.galeria-siatka figure {
+  margin: 0;
+  flex: 1 1 16rem; /* karty rosną i kurczą się, bazowa szerokość 256px */
+  background-color: var(--kolor-tla);
+  border: 1px solid var(--kolor-ramki);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.galeria-siatka figcaption {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--kolor-opisow);
+}
+
+/* ETAP 6: Tabela w paski („zebra") */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--kolor-opisow);
+}
+
+th,
+td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--kolor-ramki);
+}
+
+th {
+  background-color: var(--kolor-tla);
+  color: var(--kolor-akcentu);
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+tbody tr:hover {
+  background-color: rgba(248, 185, 19, 0.1);
+}
+
+/* ETAP 6: Formularz ułożony we Flexboxie */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 32rem;
+}
+
+label {
+  font-weight: 500;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--kolor-ramki);
+  background-color: var(--kolor-tla);
+  color: var(--kolor-tekstu);
+}
+
+/* Selektor atrybutu: wymagane pola mają delikatny akcent */
+input[required] {
+  border-left: 3px solid var(--kolor-niebieski);
+}
+
+.wiersz-zgody {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.wiersz-zgody input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+}
+
+button[type="submit"] {
+  background-color: var(--kolor-akcentu);
+  color: var(--kolor-tla);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+button[type="submit"]:hover {
+  background-color: #eab308;
+}
+
+/* Stopka */
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--kolor-ramki);
+  color: var(--kolor-opisow);
+  font-size: 0.95rem;
+}
+
+/* ETAP 8: Dostępność (a11y) - wyraźny fokus klawiatury (Tab) */
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--kolor-akcentu);
+  outline-offset: 2px;
+}
+
+/* ETAP 7: Responsywność (RWD) - wąskie ekrany (telefony do 640px) */
+@media (max-width: 640px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  section,
+  aside {
+    padding: 1.15rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  nav a {
+    display: block;
+    text-align: center;
+  }
+
+  .galeria-siatka {
+    flex-direction: column;
+  }
+}
